@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHOLESTEROL CHAOS! 🥑💥</title>
+    <style>
+        /* Tema warna cerah: kuning lemon (#FFF700), hijau toska (#00BFA5), oranye coral (#FF7F50) */
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Font lucu */
+            background: linear-gradient(45deg, #FFF700, #00BFA5, #FF7F50);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        h1, h2 {
+            color: #FF7F50;
+            text-shadow: 2px 2px #00BFA5;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+        .character {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 10px;
+            transform: rotateY(0deg); /* Elemen 3D sederhana */
+            transition: transform 0.5s;
+        }
+        .character:hover {
+            transform: rotateY(180deg); /* Efek 3D flip */
+        }
+        .heidi { background: #00BFA5; } /* Heidi hijau */
+        .lemmy { background: #FF7F50; } /* Lemmy oranye */
+        .dr-vena { background: #FFF700; } /* Dr. Vena kuning */
+        button {
+            background: #00BFA5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+        button:hover { background: #FF7F50; }
+        .food-3d {
+            width: 80px;
+            height: 80px;
+            background: #FFF700;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 10px;
+            transform: perspective(200px) rotateX(0deg); /* 3D efek */
+            transition: transform 0.3s;
+        }
+        .food-3d:hover { transform: perspective(200px) rotateX(15deg); }
+        .plate { /* Untuk Cek Piringmu */
+            width: 300px;
+            height: 200px;
+            background: #FFF700;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin: 20px auto;
+            position: relative;
+        }
+        .dropped-food {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: #FF7F50;
+            border-radius: 50%;
+        }
+        #meter { /* Kolesterol Meter */
+            width: 200px;
+            height: 20px;
+            background: #FF7F50;
+            border-radius: 10px;
+            margin: 20px auto;
+        }
+        #meter-fill {
+            height: 100%;
+            background: #00BFA5;
+            width: 50%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CHOLESTEROL CHAOS! 🥑💥</h1>
+        <p>Hai! Aku Dr. Vena, dokter bijak yang humoris. Yuk belajar kolesterol sambil main! 😄</p>
+        
+        <!-- Karakter Kartun -->
+        <div class="character heidi" title="Heidi (HDL Hero)">🟢 Heidi</div>
+        <div class="character lemmy" title="Lemmy (LDL Villain)">🔴 Lemmy</div>
+        <div class="character dr-vena" title="Dr. Vena">🧑‍⚕ Dr. Vena</div>
+        
+        <!-- Info Edukatif -->
+        <h2>📚 Info Edukatif: Apa Itu Kolesterol?</h2>
+        <p>Kolesterol kayak minyak di tubuh buat bikin sel kuat dan hormon happy. Ada HDL (baik, kayak Heidi) dan LDL (jahat, kayak Lemmy). Dampak tinggi: risiko jantung atau stroke. Risiko faktor: makan gorengan, kurang olahraga, stres. Tips: makan sayur, olahraga! Arterimu lagi happy banget kalau seimbang! 😊</p>
+        
+        <!-- Menu Utama -->
+        <h2>🎮 Pilih Fitur!</h2>
+        <button onclick="showSection('battle')">Good vs Bad Battle ⚔️</button>
+        <button onclick="showSection('cek-piring')">Cek Piringmu 🍽️</button>
+        <button onclick="showSection('kuis')">Kuis Kolesterol ❓</button>
+        <button onclick="showSection('story')">CholeStory 📖</button>
+        <button onclick="showSection('meter')">Kolesterol Meter 📊</button>
+        
+        <!-- Fitur Battle -->
+        <div id="battle" class="section" style="display:none;">
+            <h2>Good vs Bad Cholesterol Battle ⚔️</h2>
+            <p>Pilih makanan buat Heidi (baik) atau Lemmy (jahat)! 🟢 vs 🔴</p>
+            <div class="food-3d" onclick="battle('alpukat')">🥑 Alpukat (Sehat)</div>
+            <div class="food-3d" onclick="battle('gorengan')">🍟 Gorengan (Jahat)</div>
+            <p id="battle-result"></p>
+            <input id="request-food" placeholder="Request food custom, misal: tempe goreng">
+            <button onclick="addCustomFood()">Tambah Food</button>
+            <button onclick="resetBattle()">Reset Battle</button>
+        </div>
+        
+        <!-- Fitur Cek Piringmu -->
+        <div id="cek-piring" class="section" style="display:none;">
+            <h2>Cek Piringmu 🍽️</h2>
+            <p>Drag & drop makanan ke piring! Lihat kadar kolesterolnya.</p>
+            <div class="plate" id="plate"></div>
+            <div class="food-3d" draggable="true" ondragstart="drag(event)" id="food1">🥑 Alpukat</div>
+            <div class="food-3d" draggable="true" ondragstart="drag(event)" id="food2">🍟 Gorengan</div>
+            <p id="cek-result">Kadar: Normal 😊</p>
+            <input id="request-food-cek" placeholder="Request food custom">
+            <button onclick="addCustomFoodCek()">Tambah Food</button>
+            <button onclick="resetPlate()">Reset Piring</button>
+        </div>
+        
+        <!-- Fitur Kuis -->
+        <div id="kuis" class="section" style="display:none;">
+            <h2>Kuis Kolesterol Gak Bikin Stress ❓</h2>
+            <p>Pertanyaan lucu: Apa yang bikin HDL senang? A) Gorengan, B) Alpukat, C) Tidur siang! 😂</p>
+            <button onclick="answer('B')">B) Alpukat</button>
+            <p id="kuis-result"></p>
+            <input id="request-food-kuis" placeholder="Request pertanyaan custom">
+            <button onclick="addCustomQuestion()">Tambah Pertanyaan</button>
+            <button onclick="resetKuis()">Reset Kuis</button>
+        </div>
+        
+        <!-- Fitur CholeStory -->
+        <div id="story" class="section" style="display:none;">
+            <h2>CholeStory 📖</h2>
+            <p>Petualangan Heidi vs Lemmy di pembuluh darah! Klik lanjut.</p>
+            <button onclick="nextStory()">Lanjut Story</button>
+            <p id="story-text">Heidi mulai bersihin plak... Tebak: Apa yang bantu? A) Olahraga, B) Gorengan!</p>
+            <button onclick="guess('A')">A) Olahraga</button>
+            <p id="story-result"></p>
+            <button onclick="switchStory()">Switch Story (Versi Malam)</button>
+            <button onclick="resetStory()">Reset Story</button>
+        </div>
+        
+        <!-- Fitur Kolesterol Meter -->
+        <div id="meter" class="section" style="display:none;">
+            <h2>Kolesterol Meter 📊</h2>
+            <p>Masukin makanan harian, lihat meter!</p>
+            <input id="food-input" placeholder="Misal: alpukat, burger">
+            <button onclick="updateMeter()">Update Meter</button>
+            <div id="meter">
+                <div id="meter-fill"></div>
+            </div>
+            <p id="meter-comment">Meter hijau? Arterimu bahagia! 🌈</p>
+            <input id="request-food-meter" placeholder="Request food custom">
+            <button onclick="addCustomFoodMeter()">Tambah Food</button>
+            <button onclick="resetMeter()">Reset Meter</button>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi umum
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+
+        // Battle
+        function battle(food) {
+            let result = food === 'alpukat' ? 'Heidi menang! Arterimu joget-joget! 🕺' : 'Lemmy menang! Kurangin gorengan ya 😅';
+            document.getElementById('battle-result').innerText = result;
+        }
+        function addCustomFood() {
+            let food = document.getElementById('request-food').value;
+            alert('Food ' + food + ' ditambahin! Main lagi ya.');
+        }
+        function resetBattle() {
+            document.getElementById('battle-result').innerText = '';
+        }
+
+        // Cek Piringmu (Drag & Drop sederhana)
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+        document.getElementById('plate').ondrop = function(ev) {
+            ev.preventDefault();
+            let data = ev.dataTransfer.getData("text");
+            let food = document.getElementById(data).cloneNode(true);
+            food.classList.add('dropped-food');
+            food.style.left = (ev.offsetX - 25) + 'px';
+            food.style.top = (ev.offsetY - 25) + 'px';
+            this.appendChild(food);
+            document.getElementById('cek-result').innerText = data === 'food1' ? 'Kolesterol turun! Arterimu senyum 😊' : 'Kolesterol naik! Ups, gorengan kebanyakan 😅';
+        };
+        document.getElementById('plate').ondragover = function(ev) { ev.preventDefault(); };
+        function addCustomFoodCek() {
+            let food = document.getElementById('request-food-cek').value;
+            alert('Food ' + food + ' ditambahin! Drag lagi ya.');
+        }
+        function resetPlate() {
+            document.getElementById('plate').innerHTML = '';
+            document.getElementById('cek-result').innerText = 'Kadar: Normal 😊';
+        }
+
+        // Kuis
+        function answer(ans) {
+            let result = ans === 'B' ? 'Benar! Kamu Pahlawan HDL! Arterimu bertepuk tangan 👏' : 'Salah! Teman LDL, yuk belajar lagi 😄';
+            document.getElementById('kuis-result').innerText = result;
+        }
+        function addCustomQuestion() {
+            let q = document.getElementById('request-food-kuis').value;
+            alert('Pertanyaan ' + q + ' ditambahin! Jawab lagi ya.');
+        }
+        function resetKuis() {
+            document.getElementById('kuis-result').innerText = '';
+        }
+
+        // CholeStory
+        let storyStep = 0;
+        function nextStory() {
+            storyStep++;
+            let texts = ['Heidi bersihin plak...', 'Lemmy datang bikin chaos!', 'Heidi menang!'];
+            document.getElementById('story-text').innerText = texts[storyStep % texts.length];
+        }
+        function guess(ans) {
+            let result = ans === 'A' ? 'Benar! Arterimu party 🎉' : 'Salah! Waktunya ganti menu 😅';
+            document.getElementById('story-result').innerText = result;
+        }
+        function switchStory() {
+            document.getElementById('story-text').innerText = 'Versi Malam: Heidi tidur dulu, lalu battle!';
+        }
+        function resetStory() {
+            storyStep = 0;
+            document.getElementById('story-text').innerText = 'Heidi mulai bersihin plak...';
+            document.getElementById('story-result').innerText = '';
+        }
+
+        // Kolesterol Meter
+        function updateMeter() {
+            let food = document.getElementById('food-input').value;
+            let fill = food.includes('alpukat') ? 30 : 70;
+            document.getElementById('meter-fill').style.width = fill + '%';
+            document.getElementById('meter-comment').innerText = fill < 50 ? 'Meter hijau? Arterimu bahagia! 🌈' : 'Merah? Kurangin gorengan ya 😅';
+        }
+        function addCustomFoodMeter() {
+            let food = document.getElementById('request-food-meter').value;
+            alert('Food ' + food + ' ditambahin! Update meter lagi ya.');
+        }
+        function resetMeter() {
+            document.getElementById('meter-fill').style.width = '50%';
+            document.getElementById('meter-comment').innerText = 'Meter hijau? Arterimu bahagia! 🌈';
+        }
+    </script>
+</body>
+</html>
